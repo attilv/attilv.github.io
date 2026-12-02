@@ -1,0 +1,130 @@
+:root {
+  --pin: #14352b;
+  --pin-clair: #1d4a3b;
+  --neige: #f7f5f0;
+  --baie: #c2283d;
+  --baie-fonce: #9d1d2f;
+  --or: #e3b95a;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: var(--pin);
+  color: var(--neige);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.carte {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2rem 1.75rem;
+  background: var(--pin-clair);
+  border: 2px solid var(--or);
+  border-radius: 0.75rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--or);
+}
+
+.intro {
+  margin: 0 0 1.5rem;
+  max-width: 34ch;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+select {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  font: inherit;
+  color: #1a1a1a;
+  background: var(--neige);
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+}
+
+button {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--neige);
+  background: var(--baie);
+  border: 0;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover:not(:disabled) { background: var(--baie-fonce); }
+
+button:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+}
+
+.resultat {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  background: var(--pin);
+  border: 2px dashed var(--or);
+  border-radius: 0.5rem;
+}
+
+.resultat[hidden] { display: none; }
+
+.resultat .petit { margin: 0; font-size: 0.95rem; }
+
+.resultat .nom {
+  margin: 0.4rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--or);
+  overflow-wrap: anywhere;
+}
+
+.resultat.erreur {
+  border-color: var(--baie);
+  border-style: solid;
+}
+
+.resultat.apparait { animation: apparition 0.35s ease-out; }
+
+@keyframes apparition {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resultat.apparait { animation: none; }
+  button { transition: none; }
+}

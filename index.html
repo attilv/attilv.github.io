@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="carte">
+    <h1>Secret Santa</h1>
+    <p class="intro">Choisis ton nom pour découvrir à qui tu offres un cadeau.</p>
+
+    <label for="donneur">Qui es-tu ?</label>
+    <select id="donneur" disabled>
+      <option value="">Chargement…</option>
+    </select>
+
+    <button id="reveler" type="button" disabled>Découvrir mon receveur</button>
+
+    <div id="resultat" class="resultat" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
