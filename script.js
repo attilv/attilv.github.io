@@ -21,7 +21,7 @@ const FICHIER_IMPOSES = "imposes.txt";
 // Change cette phrase pour obtenir un autre tirage.
 // Tant qu'elle et les fichiers ne changent pas, le tirage reste identique
 // pour tout le monde, quel que soit l'appareil utilisé.
-const GRAINE = "baba";
+const GRAINE = "mafille";
 
 // ---------- Aléatoire reproductible ----------
 function hacher(texte) {
